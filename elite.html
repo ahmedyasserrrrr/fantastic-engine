@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Mobile Hero</title>
+
+<!-- Tailwind -->
+<script src="https://cdn.tailwindcss.com"></script>
+
+<!-- FontAwesome -->
+<link
+  rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+/>
+
+<style>
+  body {
+    font-family: 'Inter', sans-serif;
+  }
+
+  /* Glass Card */
+  .glass-card {
+    background: rgba(255,255,255,0.12);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    box-shadow:
+      0 20px 40px rgba(0,0,0,0.45),
+      inset 0 0 0 1px rgba(255,255,255,0.15);
+    transform: skewY(-3deg);
+  }
+
+  .glass-inner {
+    transform: skewY(3deg);
+  }
+
+  /* Draggable Arrow */
+  .arrow {
+    touch-action: none;
+  }
+</style>
+</head>
+
+<body class="bg-black">
+
+<!-- Mobile Only -->
+<div class="md:hidden relative w-screen h-screen overflow-hidden">
+
+  <!-- Background -->
+  <img
+    src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c"
+    class="absolute inset-0 w-full h-full object-cover"
+  />
+
+  <!-- Overlay -->
+  <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent"></div>
+
+  <!-- Content -->
+  <div class="relative z-10 flex items-end h-full px-4 pb-6">
+
+    <!-- Glass Section -->
+    <div class="glass-card w-full rounded-3xl p-6">
+      <div class="glass-inner">
+
+        <!-- Text -->
+        <h1 class="text-white text-2xl font-semibold leading-snug mb-6">
+          Discover modern <br>
+          living with a perfect <br>
+          home made for you.
+        </h1>
+
+        <!-- Start Row -->
+        <div class="flex items-center gap-4 relative overflow-hidden">
+
+          <!-- Arrow -->
+          <div
+            id="arrow"
+            class="arrow w-10 h-10 bg-white rounded-full flex items-center justify-center text-black relative"
+          >
+            <i class="fa-solid fa-arrow-right"></i>
+          </div>
+
+          <!-- Start Text -->
+          <span class="text-white text-sm font-medium select-none">
+            Start
+          </span>
+
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  const arrow = document.getElementById("arrow");
+  let startX = 0;
+  let currentX = 0;
+  let dragging = false;
+
+  arrow.addEventListener("touchstart", e => {
+    dragging = true;
+    startX = e.touches[0].clientX;
+  });
+
+  document.addEventListener("touchmove", e => {
+    if (!dragging) return;
+
+    currentX = e.touches[0].clientX - startX;
+    currentX = Math.max(0, Math.min(currentX, 60));
+
+    arrow.style.transform = `translateX(${currentX}px)`;
+
+    // لو وصل عند كلمة Start
+    if (currentX > 45) {
+      window.location.href = "details.html"; // غير اللينك
+    }
+  });
+
+  document.addEventListener("touchend", () => {
+    dragging = false;
+    arrow.style.transform = "translateX(0)";
+  });
+</script>
+
+</body>
+</html>
